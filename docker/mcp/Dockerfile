@@ -9,14 +9,14 @@
 
 # Both stages pin the base image by digest; Dependabot raises the bump, so a pinned
 # digest does not mean an unpatched base.
-FROM python:3.12-slim@sha256:2f17fc044b579bab302c2e8054d3a686e2cb9a83de48e70534b94cd8ebbe06a9 AS build
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS build
 WORKDIR /src
 COPY pyproject.toml README.md LICENSE LICENSE-DOCS ./
 COPY src ./src
 COPY packages ./packages
 RUN pip install --no-cache-dir --prefix=/install ./packages/sandboxio-e2b "./[mcp,e2b]"
 
-FROM python:3.12-slim@sha256:2f17fc044b579bab302c2e8054d3a686e2cb9a83de48e70534b94cd8ebbe06a9
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 COPY --from=build /install /usr/local
 RUN useradd --uid 10001 --create-home --shell /usr/sbin/nologin sandboxio
 USER 10001
